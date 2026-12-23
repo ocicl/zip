@@ -1,0 +1,49 @@
+From 1bf881345c06f3d58803328c85d9c0f6962bee76 Mon Sep 17 00:00:00 2001
+From: Anthony Green <green@moxielogic.com>
+Date: Wed, 23 Dec 2026 09:10:00 -0500
+Subject: [PATCH] Add support for Evergreen Common Lisp (EGCL)
+
+---
+ zip.asd  | 3 ++-
+ zip.lisp | 4 +++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/zip.asd b/zip.asd
+index 580fab4..ecc2ac2 100644
+--- a/zip.asd
++++ b/zip.asd
+@@ -11,7 +11,8 @@
+ 
+ (defsystem :zip
+   :default-component-class silent-source-file
+-  :depends-on (:salza2 :trivial-gray-streams :babel :cl-fad)
++  :depends-on (:salza2 :trivial-gray-streams :babel :cl-fad
++	       (:feature :egcl (:require :egcl-posix)))
+   :description "Library for ZIP archive file reading and writing"
+   :author "David Lichteblau and contributors <zip-devel@common-lisp.net>"
+   :licence "Lisp-LGPL (and some parts BSD-style, see LICENSE for details)"
+diff --git a/zip.lisp b/zip.lisp
+index a2f3768..51da25e 100644
+--- a/zip.lisp
++++ b/zip.lisp
+@@ -15,7 +15,7 @@
+   #o640
+   #-(or windows mswindows)
+   (progn
+-    #-(or sbcl allegro ccl)
++    #-(or sbcl allegro ccl egcl)
+     (error "ZIP::FILE-MODE not ported")
+     #+ccl
+     (multiple-value-bind (win mode size mtime inode uid blocksize rmtime gid dev)
+@@ -24,6 +24,8 @@
+       mode)
+     #+sbcl
+     (sb-posix:stat-mode (sb-posix:stat pathname))
++    #+egcl
++    (egcl-posix:stat-mode (egcl-posix:stat pathname))
+     #+allegro
+     (excl.osi:stat-mode (excl.osi:lstat pathname))))
+ 
+-- 
+2.56.1
+
