@@ -9,7 +9,7 @@ https://github.com/bluelisp/zip/pull/5 is merged.
 
 |---------+-----------------------------------------|
 | source  | git:https://github.com/bluelisp/zip.git |
-| commit  | 0000000                                 |
+| commit  | 688b154                                 |
 | systems | zip                                     |
 |---------+-----------------------------------------|
   
